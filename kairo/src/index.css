@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --kairo-bg: #030814;
+  --kairo-surface: #071126;
+  --kairo-surface-raised: #0b1834;
+  --kairo-border: rgba(56, 189, 248, 0.14);
+  --kairo-border-strong: rgba(56, 189, 248, 0.34);
+  --kairo-accent: #38bdf8;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--kairo-bg);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+}
+
+/* Subtle aerospace grid canvas */
+.kairo-canvas-grid {
+  background-image:
+    radial-gradient(circle at 50% 24%, rgba(14, 165, 233, 0.12) 0%, rgba(3, 8, 20, 0) 58%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Hologram scanlines and slow sweep */
+.holo-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(56, 189, 248, 0.18) 0px,
+    rgba(56, 189, 248, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@keyframes holo-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes holo-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes holo-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-holo-spin {
+  animation: holo-spin-slow 26s linear infinite;
+}
+
+.animate-holo-spin-reverse {
+  animation: holo-spin-reverse 34s linear infinite;
+}
+
+.animate-holo-sweep {
+  animation: holo-sweep 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-holo-spin,
+  .animate-holo-spin-reverse,
+  .animate-holo-sweep {
+    animation: none;
+  }
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 17, 38, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.24);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
