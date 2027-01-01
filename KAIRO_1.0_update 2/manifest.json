@@ -1,0 +1,9 @@
+{
+  "name": "KAIRO Personal AI Assistant",
+  "short_name": "KAIRO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020812",
+  "theme_color": "#020812",
+  "icons": []
+}
