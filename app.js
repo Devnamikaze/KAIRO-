@@ -11,7 +11,22 @@ $("#addTask").onclick=()=>{let v=$("#taskInput").value.trim();if(v){tasks.push({
 $("#taskList").addEventListener("change",e=>{if(e.target.dataset.task!==undefined){tasks[+e.target.dataset.task].done=e.target.checked;save();render()}});
 $("#nav").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));let tab=b.dataset.tab;$("#assistantHint").textContent=tab==="HOME"?"LOCAL INTERFACE READY — AI BRAIN NOT YET CONNECTED":`${tab} MODULE SELECTED — CONNECTIVITY PENDING`;});
 document.querySelectorAll(".quick-links button").forEach(b=>b.onclick=()=>{document.querySelector(`.nav button[data-tab="${b.dataset.tab}"]`).click()});
-function say(text){let u=new SpeechSynthesisUtterance(text);u.rate=1; speechSynthesis.speak(u)}
+function say(text) {
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+
+  const femaleVoice = voices.find(v =>
+    /samantha|zira|female|google.*female|aria/i.test(v.name)
+  );
+
+  if (femaleVoice) u.voice = femaleVoice;
+
+  u.lang = "en-US";
+  u.rate = 1;
+  u.pitch = 1.05;
+
+  speechSynthesis.speak(u);
+}
 function addMessage(who,msg){let d=document.createElement("div");d.className="message "+who;d.innerHTML=`<b>${who==="jarvis"?"JARVIS":"YOU"}:</b> ${esc(msg)}`;$("#chat").append(d);$("#chat").scrollTop=$("#chat").scrollHeight}
 function send(){let v=$("#messageInput").value.trim();if(!v)return;addMessage("you",v);$("#messageInput").value="";let reply="I received your command. My AI brain is not connected yet. This interface is currently running in local demo mode.";addMessage("jarvis",reply)}
 $("#sendBtn").onclick=send;$("#messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
