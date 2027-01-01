@@ -12,7 +12,7 @@ $("#taskList").addEventListener("change",e=>{if(e.target.dataset.task!==undefine
 $("#nav").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));let tab=b.dataset.tab;$("#assistantHint").textContent=tab==="HOME"?"LOCAL INTERFACE READY — AI BRAIN NOT YET CONNECTED":`${tab} MODULE SELECTED — CONNECTIVITY PENDING`;});
 document.querySelectorAll(".quick-links button").forEach(b=>b.onclick=()=>{document.querySelector(`.nav button[data-tab="${b.dataset.tab}"]`).click()});
 function say(text) {
-  const u = new SpeechSynthesisUtterance(text);
+ const u = new SpeechSynthesisUtterance("My Lord, " + text);
   const voices = speechSynthesis.getVoices();
 
   const femaleVoice = voices.find(v =>
