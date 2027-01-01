@@ -28,7 +28,7 @@ function say(text) {
   speechSynthesis.speak(u);
 }
 function addMessage(who,msg){let d=document.createElement("div");d.className="message "+who;d.innerHTML=`<b>${who==="jarvis"?"JARVIS":"YOU"}:</b> ${esc(msg)}`;$("#chat").append(d);$("#chat").scrollTop=$("#chat").scrollHeight}
-function send(){let v=$("#messageInput").value.trim();if(!v)return;addMessage("you",v);$("#messageInput").value="";let reply="I received your command. My AI brain is not connected yet. This interface is currently running in local demo mode.";addMessage("jarvis",reply)}
+function send(){let v=$("#messageInput").value.trim();if(!v)return;addMessage("you",v);$("#messageInput").value="";let reply="I received your command. My AI brain is not connected yet. This interface is currently running in local demo mode.";addMessage("Kairo",reply)}
 $("#sendBtn").onclick=send;$("#messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 let rec;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){rec=new SR();rec.lang="en-US";rec.onstart=()=>{$("#voiceStatus").textContent="LISTENING";$("#micBtn").textContent="⏺"};rec.onend=()=>{$("#voiceStatus").textContent="STANDBY";$("#micBtn").textContent="🎙"};rec.onresult=e=>{$("#messageInput").value=e.results[0][0].transcript;send()};$("#micBtn").onclick=()=>rec.start()}else{$("#micBtn").onclick=()=>addMessage("jarvis","Voice recognition is not available in this browser. You can still type commands.");}
