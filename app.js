@@ -18,15 +18,20 @@ function say(text) {
     "My Lord, " + text
   );
 
-  const voices = window.speechSynthesis.getVoices();
+  function setFemaleVoice() {
+    const voices = window.speechSynthesis.getVoices();
 
-  const preferredVoice = voices.find(voice =>
-    /samantha|ava|zira|aria|jenny|victoria|allison|female/i.test(voice.name)
-  );
+    const preferredVoice = voices.find(voice =>
+        /samantha|ava|zira|aria|jenny|victoria|allison/i.test(voice.name)
+    );
 
-  if (preferredVoice) {
-    message.voice = preferredVoice;
-  }
+    if (preferredVoice) {
+        message.voice = preferredVoice;
+    }
+}
+
+setFemaleVoice();
+window.speechSynthesis.onvoiceschanged = setFemaleVoice;
 
   message.lang = "en-US";
   message.rate = 0.95;
