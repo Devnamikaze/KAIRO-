@@ -12,20 +12,28 @@ $("#taskList").addEventListener("change",e=>{if(e.target.dataset.task!==undefine
 $("#nav").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));let tab=b.dataset.tab;$("#assistantHint").textContent=tab==="HOME"?"LOCAL INTERFACE READY — AI BRAIN NOT YET CONNECTED":`${tab} MODULE SELECTED — CONNECTIVITY PENDING`;});
 document.querySelectorAll(".quick-links button").forEach(b=>b.onclick=()=>{document.querySelector(`.nav button[data-tab="${b.dataset.tab}"]`).click()});
 function say(text) {
- const u = new SpeechSynthesisUtterance("My Lord, " + text);
-  const voices = speechSynthesis.getVoices();
+  window.speechSynthesis.cancel();
 
-  const femaleVoice = voices.find(v =>
-    /samantha|zira|female|google.*female|aria/i.test(v.name)
+  const message = new SpeechSynthesisUtterance(
+    "My Lord, " + text
   );
 
-  if (femaleVoice) u.voice = femaleVoice;
+  const voices = window.speechSynthesis.getVoices();
 
-  u.lang = "en-US";
-  u.rate = 1;
-  u.pitch = 1.05;
+  const preferredVoice = voices.find(voice =>
+    /samantha|ava|zira|aria|jenny|victoria|allison|female/i.test(voice.name)
+  );
 
-  speechSynthesis.speak(u);
+  if (preferredVoice) {
+    message.voice = preferredVoice;
+  }
+
+  message.lang = "en-US";
+  message.rate = 0.95;
+  message.pitch = 1.05;
+  message.volume = 1;
+
+  window.speechSynthesis.speak(message);
 }
 function addMessage(who,msg){
   let d = document.createElement("div");
