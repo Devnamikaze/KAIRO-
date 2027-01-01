@@ -27,7 +27,7 @@ function say(text) {
 
   speechSynthesis.speak(u);
 }
-function addMessage(who,msg){let d=document.createElement("div");d.className="message "+who;d.innerHTML=`<b>${who==="jarvis"?"JARVIS":"YOU"}:</b> ${esc(msg)}`;$("#chat").append(d);$("#chat").scrollTop=$("#chat").scrollHeight}
+function addMessage(who,msg){let d=document.createElement("div");d.className="message "+who;d.innerHTML=`<b>${who==="Kairo"?"KAIRO":"YOU"}:</b> ${esc(msg)}`;$("#chat").append(d);$("#chat").scrollTop=$("#chat").scrollHeight}
 function send(){let v=$("#messageInput").value.trim();if(!v)return;addMessage("you",v);$("#messageInput").value="";let reply="I received your command. My AI brain is not connected yet. This interface is currently running in local demo mode.";addMessage("Kairo",reply)}
 $("#sendBtn").onclick=send;$("#messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 let rec;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
